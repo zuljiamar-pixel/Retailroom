@@ -7,7 +7,12 @@ const CURRENCY = "CHF";
 // Beispiel:
 // { name: "Essential Hoodie", cat: "kleidung", price: 69, img: "images/hoodie.jpg", badge: "Neu" },
 // cat: "kleidung" | "zimmer" | "accessoires"
-const PRODUCTS = [];
+const PRODUCTS = [
+  { name: "Stern-Spiegel Set (3-teilig)",   cat: "zimmer", price: 10, img: "images/stern-spiegel.jpg",  badge: "Neu" },
+  { name: "Hexagon Wandregal Set",          cat: "zimmer", price: 20, img: "images/hexagon-regal.jpg" },
+  { name: "Hängepflanzen (2 Stück)",        cat: "zimmer", price: 10, img: "images/haengepflanzen.jpg" },
+  { name: "Mini-Topfpflanzen (4er-Set)",    cat: "zimmer", price: 10, img: "images/topfpflanzen.jpg" },
+];
 
 const LABELS = { kleidung: "Kleidung", zimmer: "Zimmer & Deko", accessoires: "Accessoires" };
 
