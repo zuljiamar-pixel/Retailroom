@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retail Room – Kleidung, Zimmer-Deko & Accessoires</title>
+  <meta name="description" content="Retail Room: Kleidung, Deko fürs Zimmer und Accessoires für Jungs. Clean, chillig, gut gemacht.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="announcement">Gratis Versand ab 60.– &nbsp;·&nbsp; 30 Tage Rückgabe</div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <button class="icon-btn menu-toggle" aria-label="Menü öffnen" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+
+      <a href="#" class="logo">RETAIL ROOM</a>
+
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="#shop" data-nav-filter="kleidung">Kleidung</a>
+        <a href="#shop" data-nav-filter="zimmer">Zimmer & Deko</a>
+        <a href="#shop" data-nav-filter="accessoires">Accessoires</a>
+        <a href="#about">Über uns</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" aria-label="Suchen">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button class="icon-btn cart-btn" aria-label="Warenkorb">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow">Neue Kollektion · Winter 2026</p>
+          <h1>Dein Style.<br>Dein Zimmer.</h1>
+          <p class="hero__lead">Kleidung, Deko und Accessoires für Jungs – schlicht, hochwertig und ohne viel Lärm.</p>
+          <div class="hero__cta">
+            <a href="#shop" class="btn btn--dark">Jetzt shoppen</a>
+            <a href="#kategorien" class="btn btn--ghost">Kategorien</a>
+          </div>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__card hero__card--a">
+            <span>Essentials</span>
+          </div>
+          <div class="hero__card hero__card--b">
+            <span>Room</span>
+          </div>
+          <div class="hero__card hero__card--c">
+            <span>Details</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kategorien -->
+    <section class="section" id="kategorien">
+      <div class="container">
+        <div class="section__head">
+          <h2>Kategorien</h2>
+          <p>Alles, was du brauchst – an einem Ort.</p>
+        </div>
+        <div class="categories">
+          <a href="#shop" class="category" data-nav-filter="kleidung">
+            <div class="category__img category__img--1">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M22 10 12 16l-6 12 8 4 4-6v28h28V26l4 6 8-4-6-12-10-6c-1 4-5 7-10 7s-9-3-10-7Z"/></svg>
+            </div>
+            <div class="category__body">
+              <h3>Kleidung</h3>
+              <span>Hoodies, Tees, Pants →</span>
+            </div>
+          </a>
+          <a href="#shop" class="category" data-nav-filter="zimmer">
+            <div class="category__img category__img--2">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M26 8h12l8 22H18l8-22Z"/><path d="M32 30v20M22 54h20"/></svg>
+            </div>
+            <div class="category__body">
+              <h3>Zimmer & Deko</h3>
+              <span>Lampen, Poster, Teppiche →</span>
+            </div>
+          </a>
+          <a href="#shop" class="category" data-nav-filter="accessoires">
+            <div class="category__img category__img--3">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 42c0-13 8-22 19-22s19 9 19 22H10Z"/><path d="M48 42c5 0 10 1 10 3.5S52 49 47 47.5"/><path d="M29 20v22M19 25c2 5 3 11 3 17M39 25c-2 5-3 11-3 17"/><circle cx="29" cy="19" r="1.5"/></svg>
+            </div>
+            <div class="category__body">
+              <h3>Accessoires</h3>
+              <span>Caps, Taschen, Ketten →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop -->
+    <section class="section section--alt" id="shop">
+      <div class="container">
+        <div class="section__head section__head--row">
+          <div>
+            <h2>Bestseller</h2>
+            <p>Die Lieblinge unserer Community.</p>
+          </div>
+          <div class="filters" role="tablist" aria-label="Produkte filtern">
+            <button class="filter is-active" data-filter="alle" role="tab" aria-selected="true">Alle</button>
+            <button class="filter" data-filter="kleidung" role="tab" aria-selected="false">Kleidung</button>
+            <button class="filter" data-filter="zimmer" role="tab" aria-selected="false">Zimmer & Deko</button>
+            <button class="filter" data-filter="accessoires" role="tab" aria-selected="false">Accessoires</button>
+          </div>
+        </div>
+        <div class="products" id="products"></div>
+      </div>
+    </section>
+
+    <!-- Banner -->
+    <section class="banner">
+      <div class="container banner__inner">
+        <div>
+          <p class="eyebrow eyebrow--light">Room Edit</p>
+          <h2>Mach dein Zimmer zu deinem Space.</h2>
+          <p>Lampen, Poster und Details, die zusammenpassen – ganz ohne Kitsch.</p>
+        </div>
+        <a href="#shop" class="btn btn--light" data-nav-filter="zimmer">Room Edit entdecken</a>
+      </div>
+    </section>
+
+    <!-- Über uns / Vorteile -->
+    <section class="section" id="about">
+      <div class="container about">
+        <div class="about__text">
+          <p class="eyebrow">Über Retail Room</p>
+          <h2>Weniger Lärm.<br>Mehr Qualität.</h2>
+          <p>Retail Room ist für Jungs, die es clean mögen. Wir wählen jedes Teil sorgfältig aus – Kleidung, die lange hält, Deko, die dein Zimmer aufwertet, und Accessoires, die den Look abrunden.</p>
+        </div>
+        <ul class="perks">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg>
+            <div><h4>Schneller Versand</h4><p>In 1–3 Werktagen bei dir.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg>
+            <div><h4>30 Tage Rückgabe</h4><p>Passt nicht? Kein Problem.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <div><h4>Sicher bezahlen</h4><p>Karte, TWINT, PayPal.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg>
+            <div><h4>Ausgewählt</h4><p>Nur Teile, die wir selbst tragen.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section section--alt newsletter">
+      <div class="container newsletter__inner">
+        <h2>Bleib auf dem Laufenden</h2>
+        <p>Neue Drops und exklusive Angebote – direkt in dein Postfach.</p>
+        <form class="newsletter__form" id="newsletter-form">
+          <label for="email" class="sr-only">E-Mail</label>
+          <input type="email" id="email" placeholder="Deine E-Mail-Adresse" required>
+          <button type="submit" class="btn btn--dark">Anmelden</button>
+        </form>
+        <p class="newsletter__msg" id="newsletter-msg" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="#" class="logo logo--light">RETAIL ROOM</a>
+        <p class="footer__tag">Kleidung, Deko & Accessoires.<br>Clean und chillig.</p>
+      </div>
+      <div>
+        <h5>Shop</h5>
+        <a href="#shop">Kleidung</a>
+        <a href="#shop">Zimmer & Deko</a>
+        <a href="#shop">Accessoires</a>
+        <a href="#shop">Neuheiten</a>
+      </div>
+      <div>
+        <h5>Hilfe</h5>
+        <a href="#">Versand</a>
+        <a href="#">Rückgabe</a>
+        <a href="#">Grössentabelle</a>
+        <a href="#">Kontakt</a>
+      </div>
+      <div>
+        <h5>Folge uns</h5>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">Pinterest</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year"></span> Retail Room</span>
+      <span><a href="#">Impressum</a> · <a href="#">Datenschutz</a> · <a href="#">AGB</a></span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
