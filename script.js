@@ -87,14 +87,15 @@ document.querySelectorAll("[data-nav-filter]").forEach((link) => {
 
 // ===== Warenkorb (Zähler) =====
 const cartCount = document.querySelector(".cart-count");
-let cart = Number(localStorage.getItem("rr-cart") || 0);
+let cart = 0;
+try { cart = Number(localStorage.getItem("rr-cart") || 0); } catch (e) {}
 cartCount.textContent = cart;
 
 grid.addEventListener("click", (e) => {
   const btn = e.target.closest(".product__add");
   if (!btn) return;
   cart += 1;
-  localStorage.setItem("rr-cart", cart);
+  try { localStorage.setItem("rr-cart", cart); } catch (e) {}
   cartCount.textContent = cart;
   cartCount.classList.remove("bump");
   void cartCount.offsetWidth; // Animation neu starten
