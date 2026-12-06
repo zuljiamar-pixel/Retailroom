@@ -5,19 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Retail Room – Kleidung, Zimmer-Deko & Accessoires</title>
   <meta name="description" content="Retail Room: Kleidung, Deko fürs Zimmer und Accessoires für Jungs. Clean, chillig, gut gemacht.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <div class="announcement">Gratis Versand ab 60.– &nbsp;·&nbsp; 30 Tage Rückgabe</div>
+  <div class="announcement">Gratis Versand ab CHF 60 &nbsp;·&nbsp; 30 Tage Rückgabe</div>
 
   <header class="header">
-    <div class="container header__inner">
+    <div class="wrap header__inner">
       <button class="icon-btn menu-toggle" aria-label="Menü öffnen" aria-expanded="false">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
       </button>
 
-      <a href="#" class="logo">RETAIL ROOM</a>
+      <a href="#" class="logo" aria-label="Retail Room Startseite">
+        <span class="logo__mark" aria-hidden="true"><i></i></span>
+        <span class="logo__word">RETAIL ROOM</span>
+      </a>
 
       <nav class="nav" aria-label="Hauptnavigation">
         <a href="#shop" data-nav-filter="kleidung">Kleidung</a>
@@ -30,7 +36,7 @@
         <button class="icon-btn" aria-label="Suchen">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
-        <button class="icon-btn cart-btn" aria-label="Warenkorb">
+        <button class="icon-btn" aria-label="Warenkorb">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
           <span class="cart-count" aria-live="polite">0</span>
         </button>
@@ -39,66 +45,128 @@
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero: ein gezeichnetes Zimmer -->
     <section class="hero">
-      <div class="container hero__inner">
+      <div class="wrap hero__inner">
         <div class="hero__text">
-          <p class="eyebrow">Neue Kollektion · Winter 2026</p>
           <h1>Dein Style.<br>Dein Zimmer.</h1>
-          <p class="hero__lead">Kleidung, Deko und Accessoires für Jungs – schlicht, hochwertig und ohne viel Lärm.</p>
+          <p class="hero__lead">Kleidung, Deko und Accessoires für Jungs. Schlicht, hochwertig und ohne viel Lärm.</p>
           <div class="hero__cta">
-            <a href="#shop" class="btn btn--dark">Jetzt shoppen</a>
-            <a href="#kategorien" class="btn btn--ghost">Kategorien</a>
+            <a href="#shop" class="btn btn--dark">Zum Shop</a>
+            <a href="#kategorien" class="btn btn--ghost">Kategorien ansehen</a>
           </div>
         </div>
-        <div class="hero__visual" aria-hidden="true">
-          <div class="hero__card hero__card--a">
-            <span>Essentials</span>
-          </div>
-          <div class="hero__card hero__card--b">
-            <span>Room</span>
-          </div>
-          <div class="hero__card hero__card--c">
-            <span>Details</span>
-          </div>
-        </div>
+
+        <svg class="hero__room" viewBox="0 40 640 430" role="img" aria-label="Illustration eines Zimmers mit Kleiderstange, Poster, Regal und Lampe">
+          <defs>
+            <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff6dc" stop-opacity=".95"/>
+              <stop offset="1" stop-color="#fff6dc" stop-opacity="0"/>
+            </linearGradient>
+            <g id="hanger"><path d="M0 0v-8a5 5 0 1 1 5 5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"/><path d="M-26 14 0 0l26 14" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/></g>
+          </defs>
+          <!-- Boden (läuft über die ganze Breite) -->
+          <rect x="-3000" y="416" width="7000" height="300" fill="#e4ddd0"/>
+          <rect x="-3000" y="416" width="7000" height="1.5" fill="#d1c8b8"/>
+
+          <!-- Poster -->
+          <rect x="40" y="60" width="128" height="170" fill="#111"/>
+          <rect x="49" y="69" width="110" height="152" fill="#f7f5f0"/>
+          <circle cx="104" cy="128" r="34" fill="#111"/>
+          <rect x="70" y="128" width="68" height="34" fill="#f7f5f0"/>
+          <rect x="70" y="174" width="68" height="4" fill="#111"/>
+          <rect x="70" y="184" width="44" height="4" fill="#9a9a96"/>
+          <rect x="70" y="194" width="56" height="4" fill="#9a9a96"/>
+
+          <!-- Regal mit Cap, Büchern und Pflanze -->
+          <rect x="196" y="150" width="150" height="8" fill="#111"/>
+          <rect x="196" y="158" width="150" height="4" fill="#000" opacity=".08"/>
+          <path d="M214 150c0-18 11-28 25-28s25 10 25 28Z" fill="#111"/>
+          <path d="M262 150c10 0 20 1 20 3.5s-10 3-22 1.5Z" fill="#111"/>
+          <path d="M239 122v28" stroke="#3a3a3a" stroke-width="1.5"/>
+          <rect x="292" y="112" width="10" height="38" fill="#6f7356"/>
+          <rect x="304" y="118" width="9" height="32" fill="#d9d4c8"/>
+          <rect x="315" y="106" width="11" height="44" fill="#111"/>
+
+          <!-- Kleiderstange -->
+          <rect x="370" y="90" width="7" height="324" fill="#111"/>
+          <rect x="590" y="90" width="7" height="324" fill="#111"/>
+          <rect x="364" y="84" width="239" height="8" rx="4" fill="#111"/>
+          <rect x="358" y="408" width="30" height="7" rx="2" fill="#111"/>
+          <rect x="578" y="408" width="30" height="7" rx="2" fill="#111"/>
+
+          <!-- Hoodie (schwarz) -->
+          <use href="#hanger" x="420" y="100"/>
+          <path d="M398 114h44l26 22-9 22-13-6v100h-52V152l-13 6-9-22 26-22Z" fill="#111"/>
+          <path d="M406 114c0 14 6 22 14 22s14-8 14-22" fill="none" stroke="#3a3a3a" stroke-width="2"/>
+          <path d="M404 214h32v22h-32z" fill="#000" opacity=".25"/>
+          <path d="M416 136v26M424 136v26" stroke="#555" stroke-width="1.5"/>
+
+          <!-- T-Shirt (weiss) -->
+          <use href="#hanger" x="486" y="100"/>
+          <path d="M466 114h40l24 18-10 20-12-6v84h-44v-84l-12 6-10-20 24-18Z" fill="#fff" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M474 114c2 8 6 12 12 12s10-4 12-12" fill="none" stroke="#111" stroke-width="2.4"/>
+          <rect x="476" y="152" width="20" height="3" fill="#111"/>
+
+          <!-- Jacke (oliv) -->
+          <use href="#hanger" x="550" y="100"/>
+          <path d="M530 114h40l18 12-4 132h-68l-4-132 18-12Z" fill="#6f7356"/>
+          <path d="M550 122v136" stroke="#4f533c" stroke-width="2"/>
+          <path d="M530 114l20 14 20-14" fill="none" stroke="#4f533c" stroke-width="2.4"/>
+          <rect x="522" y="200" width="16" height="3" fill="#4f533c"/>
+          <rect x="562" y="200" width="16" height="3" fill="#4f533c"/>
+
+          <!-- Teppich und Boden-Schatten -->
+          <ellipse cx="330" cy="436" rx="290" ry="22" fill="#d4ccbc"/>
+          <ellipse cx="483" cy="416" rx="130" ry="7" fill="#000" opacity=".1"/>
+
+          <!-- Würfel-Hocker mit Lampe -->
+          <ellipse cx="244" cy="416" rx="64" ry="7" fill="#000" opacity=".1"/>
+          <rect x="190" y="338" width="108" height="78" fill="#f7f5f0" stroke="#111" stroke-width="2.4"/>
+          <rect x="190" y="338" width="108" height="10" fill="#111"/>
+          <path d="M216 268h56l14 48h-84l14-48Z" fill="#111"/>
+          <rect x="241" y="316" width="6" height="22" fill="#111"/>
+
+          <!-- Sneaker -->
+          <path d="M58 416v-18c0-6 4-10 10-10h14c6 0 10 6 18 8l24 6c6 2 8 6 8 14Z" fill="#fff" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M58 410h74" stroke="#111" stroke-width="2.4"/>
+          <path d="M84 392l-4 10M94 396l-4 9" stroke="#111" stroke-width="2"/>
+        </svg>
       </div>
     </section>
 
+    <!-- Laufband -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Kleidung</span><span>Zimmer & Deko</span><span>Accessoires</span><span>Retail Room</span>
+        <span>Kleidung</span><span>Zimmer & Deko</span><span>Accessoires</span><span>Retail Room</span>
+        <span>Kleidung</span><span>Zimmer & Deko</span><span>Accessoires</span><span>Retail Room</span>
+        <span>Kleidung</span><span>Zimmer & Deko</span><span>Accessoires</span><span>Retail Room</span>
+      </div>
+    </div>
+
     <!-- Kategorien -->
     <section class="section" id="kategorien">
-      <div class="container">
+      <div class="wrap">
         <div class="section__head">
           <h2>Kategorien</h2>
-          <p>Alles, was du brauchst – an einem Ort.</p>
+          <p>Alles, was du brauchst, an einem Ort.</p>
         </div>
         <div class="categories">
-          <a href="#shop" class="category" data-nav-filter="kleidung">
-            <div class="category__img category__img--1">
-              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M22 10 12 16l-6 12 8 4 4-6v28h28V26l4 6 8-4-6-12-10-6c-1 4-5 7-10 7s-9-3-10-7Z"/></svg>
-            </div>
-            <div class="category__body">
-              <h3>Kleidung</h3>
-              <span>Hoodies, Tees, Pants →</span>
-            </div>
+          <a href="#shop" class="cat cat--black" data-nav-filter="kleidung">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M44 22c3-6 9-9 16-9s13 3 16 9l24 16-8 20-12-5v50H40V53l-12 5-8-20 24-16Z" fill="#f7f5f0"/><path d="M48 22c0 12 5 19 12 19s12-7 12-19" fill="none" stroke="#111" stroke-width="2.5"/><path d="M47 80h26v14H47z" fill="#d9d4c8"/></svg>
+            <div class="cat__label"><h3>Kleidung</h3><span>Hoodies, Tees, Pants</span></div>
+            <span class="cat__arrow" aria-hidden="true">→</span>
           </a>
-          <a href="#shop" class="category" data-nav-filter="zimmer">
-            <div class="category__img category__img--2">
-              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M26 8h12l8 22H18l8-22Z"/><path d="M32 30v20M22 54h20"/></svg>
-            </div>
-            <div class="category__body">
-              <h3>Zimmer & Deko</h3>
-              <span>Lampen, Poster, Teppiche →</span>
-            </div>
+          <a href="#shop" class="cat cat--sand" data-nav-filter="zimmer">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M42 18h36l14 46H28l14-46Z" fill="#111"/><rect x="57" y="64" width="6" height="30" fill="#111"/><rect x="38" y="94" width="44" height="7" rx="2" fill="#111"/><path d="M34 64h52l20 40H14Z" fill="#fff6dc" opacity=".7"/></svg>
+            <div class="cat__label"><h3>Zimmer & Deko</h3><span>Lampen, Poster, Teppiche</span></div>
+            <span class="cat__arrow" aria-hidden="true">→</span>
           </a>
-          <a href="#shop" class="category" data-nav-filter="accessoires">
-            <div class="category__img category__img--3">
-              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 42c0-13 8-22 19-22s19 9 19 22H10Z"/><path d="M48 42c5 0 10 1 10 3.5S52 49 47 47.5"/><path d="M29 20v22M19 25c2 5 3 11 3 17M39 25c-2 5-3 11-3 17"/><circle cx="29" cy="19" r="1.5"/></svg>
-            </div>
-            <div class="category__body">
-              <h3>Accessoires</h3>
-              <span>Caps, Taschen, Ketten →</span>
-            </div>
+          <a href="#shop" class="cat cat--stone" data-nav-filter="accessoires">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 76c0-24 15-40 36-40s36 16 36 40Z" fill="#111"/><path d="M90 76c12 0 22 2 22 6s-12 5-26 2Z" fill="#111"/><path d="M56 36v40" stroke="#3a3a3a" stroke-width="2"/><circle cx="56" cy="35" r="3" fill="#111"/></svg>
+            <div class="cat__label"><h3>Accessoires</h3><span>Caps, Taschen, Ketten</span></div>
+            <span class="cat__arrow" aria-hidden="true">→</span>
           </a>
         </div>
       </div>
@@ -106,11 +174,11 @@
 
     <!-- Shop -->
     <section class="section section--alt" id="shop">
-      <div class="container">
+      <div class="wrap">
         <div class="section__head section__head--row">
           <div>
-            <h2>Bestseller</h2>
-            <p>Die Lieblinge unserer Community.</p>
+            <h2>Shop</h2>
+            <p id="shop-sub">Ausgewählte Teile für deinen Look und dein Zimmer.</p>
           </div>
           <div class="filters" role="tablist" aria-label="Produkte filtern">
             <button class="filter is-active" data-filter="alle" role="tab" aria-selected="true">Alle</button>
@@ -123,25 +191,35 @@
       </div>
     </section>
 
-    <!-- Banner -->
-    <section class="banner">
-      <div class="container banner__inner">
-        <div>
-          <p class="eyebrow eyebrow--light">Room Edit</p>
-          <h2>Mach dein Zimmer zu deinem Space.</h2>
-          <p>Lampen, Poster und Details, die zusammenpassen – ganz ohne Kitsch.</p>
-        </div>
-        <a href="#shop" class="btn btn--light" data-nav-filter="zimmer">Room Edit entdecken</a>
+    <!-- Room Edit -->
+    <section class="edit">
+      <div class="edit__text">
+        <h2>Mach dein Zimmer zu deinem Space.</h2>
+        <p>Lampen, Poster und Details, die zusammenpassen. Ganz ohne Kitsch.</p>
+        <a href="#shop" class="btn btn--light" data-nav-filter="zimmer">Zimmer & Deko ansehen</a>
+      </div>
+      <div class="edit__wall" aria-hidden="true">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
+          <rect x="60" y="40" width="110" height="140" fill="#111"/><rect x="68" y="48" width="94" height="124" fill="#f7f5f0"/>
+          <path d="M80 150l24-40 18 26 12-14 18 28Z" fill="#111"/><circle cx="140" cy="76" r="10" fill="#111"/>
+          <rect x="190" y="70" width="80" height="80" fill="#111"/><rect x="197" y="77" width="66" height="66" fill="#6f7356"/>
+          <circle cx="230" cy="110" r="18" fill="#f7f5f0"/>
+          <rect x="290" y="40" width="64" height="96" fill="#111"/><rect x="296" y="46" width="52" height="84" fill="#f7f5f0"/>
+          <rect x="306" y="60" width="32" height="4" fill="#111"/><rect x="306" y="70" width="22" height="4" fill="#111"/><rect x="306" y="80" width="28" height="4" fill="#111"/>
+          <rect x="40" y="250" width="320" height="8" fill="#111"/>
+          <path d="M70 250v-34h40v34" fill="#f7f5f0" stroke="#111" stroke-width="2.4"/>
+          <path d="M82 216c-6-18 4-30 8-34 4 4 14 16 8 34" fill="#6f7356"/>
+          <rect x="250" y="214" width="12" height="36" fill="#111"/><rect x="264" y="222" width="10" height="28" fill="#d9d4c8"/><rect x="276" y="208" width="12" height="42" fill="#111"/>
+        </svg>
       </div>
     </section>
 
-    <!-- Über uns / Vorteile -->
+    <!-- Über uns -->
     <section class="section" id="about">
-      <div class="container about">
+      <div class="wrap about">
         <div class="about__text">
-          <p class="eyebrow">Über Retail Room</p>
           <h2>Weniger Lärm.<br>Mehr Qualität.</h2>
-          <p>Retail Room ist für Jungs, die es clean mögen. Wir wählen jedes Teil sorgfältig aus – Kleidung, die lange hält, Deko, die dein Zimmer aufwertet, und Accessoires, die den Look abrunden.</p>
+          <p>Retail Room ist für Jungs, die es clean mögen. Wir wählen jedes Teil sorgfältig aus: Kleidung, die lange hält, Deko, die dein Zimmer aufwertet, und Accessoires, die den Look abrunden.</p>
         </div>
         <ul class="perks">
           <li>
@@ -165,32 +243,35 @@
     </section>
 
     <!-- Newsletter -->
-    <section class="section section--alt newsletter">
-      <div class="container newsletter__inner">
-        <h2>Bleib auf dem Laufenden</h2>
-        <p>Neue Drops und exklusive Angebote – direkt in dein Postfach.</p>
-        <form class="newsletter__form" id="newsletter-form">
-          <label for="email" class="sr-only">E-Mail</label>
-          <input type="email" id="email" placeholder="Deine E-Mail-Adresse" required>
-          <button type="submit" class="btn btn--dark">Anmelden</button>
-        </form>
-        <p class="newsletter__msg" id="newsletter-msg" aria-live="polite"></p>
+    <section class="section section--tight" id="newsletter">
+      <div class="wrap">
+        <div class="news">
+          <div>
+            <h2>Neue Drops zuerst sehen</h2>
+            <p>Melde dich an und erfahre als Erster, wenn neue Teile online sind.</p>
+          </div>
+          <form class="news__form" id="newsletter-form">
+            <label for="email" class="sr-only">E-Mail</label>
+            <input type="email" id="email" placeholder="Deine E-Mail-Adresse" required>
+            <button type="submit" class="btn btn--light">Anmelden</button>
+            <p class="news__msg" id="newsletter-msg" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer__grid">
+    <div class="wrap footer__grid">
       <div>
-        <a href="#" class="logo logo--light">RETAIL ROOM</a>
-        <p class="footer__tag">Kleidung, Deko & Accessoires.<br>Clean und chillig.</p>
+        <a href="#" class="logo logo--light"><span class="logo__mark" aria-hidden="true"><i></i></span><span class="logo__word">RETAIL ROOM</span></a>
+        <p class="footer__tag">Kleidung, Deko und Accessoires.<br>Clean und chillig.</p>
       </div>
       <div>
         <h5>Shop</h5>
-        <a href="#shop">Kleidung</a>
-        <a href="#shop">Zimmer & Deko</a>
-        <a href="#shop">Accessoires</a>
-        <a href="#shop">Neuheiten</a>
+        <a href="#shop" data-nav-filter="kleidung">Kleidung</a>
+        <a href="#shop" data-nav-filter="zimmer">Zimmer & Deko</a>
+        <a href="#shop" data-nav-filter="accessoires">Accessoires</a>
       </div>
       <div>
         <h5>Hilfe</h5>
@@ -206,7 +287,7 @@
         <a href="#">Pinterest</a>
       </div>
     </div>
-    <div class="container footer__bottom">
+    <div class="wrap footer__bottom">
       <span>© <span id="year"></span> Retail Room</span>
       <span><a href="#">Impressum</a> · <a href="#">Datenschutz</a> · <a href="#">AGB</a></span>
     </div>
