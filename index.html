@@ -33,10 +33,10 @@
       </nav>
 
       <div class="header__actions">
-        <button class="icon-btn" aria-label="Suchen">
+        <button class="icon-btn" id="search-btn" aria-label="Suchen" aria-controls="search" aria-expanded="false">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
-        <button class="icon-btn" aria-label="Warenkorb">
+        <button class="icon-btn" id="cart-btn" aria-label="Warenkorb öffnen" aria-controls="cart" aria-expanded="false">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
           <span class="cart-count" aria-live="polite">0</span>
         </button>
@@ -283,6 +283,38 @@
       <span><a href="#">Impressum</a> · <a href="#">Datenschutz</a> · <a href="#">AGB</a></span>
     </div>
   </footer>
+
+  <!-- Suche -->
+  <div class="search" id="search" role="dialog" aria-modal="true" aria-label="Suche" hidden>
+    <div class="wrap search__bar">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label for="search-input" class="sr-only">Produkte suchen</label>
+      <input type="search" id="search-input" placeholder="Was suchst du?" autocomplete="off">
+      <button class="icon-btn" data-close aria-label="Suche schliessen">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="wrap search__results" id="search-results" aria-live="polite"></div>
+  </div>
+
+  <!-- Warenkorb -->
+  <aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="drawer__head">
+      <h2 id="cart-title">Warenkorb <span id="cart-head-count"></span></h2>
+      <button class="icon-btn" data-close aria-label="Warenkorb schliessen">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="drawer__body" id="cart-items"></div>
+    <div class="drawer__foot" id="cart-foot">
+      <p class="ship" id="cart-ship"></p>
+      <div class="sum"><span>Total</span><strong id="cart-total"></strong></div>
+      <button class="btn btn--dark btn--block" id="checkout">Zur Kasse</button>
+      <p class="checkout-msg" id="checkout-msg" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim" hidden></div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

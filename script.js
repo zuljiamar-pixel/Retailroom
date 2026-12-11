@@ -52,7 +52,7 @@ function renderProducts(filter = "alle") {
         <div class="product__img">
           ${p.badge ? `<span class="product__badge">${esc(p.badge)}</span>` : ""}
           <img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">
-          <button class="product__add" data-name="${esc(p.name)}">In den Warenkorb</button>
+          <button class="product__add" data-add="${esc(p.name)}">In den Warenkorb</button>
         </div>
         <div class="product__info">
           <div>
@@ -103,24 +103,178 @@ document.querySelectorAll("[data-nav-filter]").forEach((link) => {
 });
 nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
 
-// ===== Warenkorb (Zähler) =====
+// ===== Warenkorb =====
+const FREE_SHIPPING = 60;
+const byName = (n) => PRODUCTS.find((p) => p.name === n);
 const cartCount = document.querySelector(".cart-count");
-let cart = 0;
-try { cart = Number(localStorage.getItem("rr-cart") || 0); } catch (e) {}
-if (!PRODUCTS.length) cart = 0;
-cartCount.textContent = cart;
+const cartEl = document.getElementById("cart");
+const cartItems = document.getElementById("cart-items");
+const cartFoot = document.getElementById("cart-foot");
+const scrim = document.getElementById("scrim");
 
-grid.addEventListener("click", (e) => {
-  const btn = e.target.closest(".product__add");
-  if (!btn) return;
-  cart += 1;
-  try { localStorage.setItem("rr-cart", cart); } catch (e) {}
-  cartCount.textContent = cart;
+// Warenkorb: [{ name, qty }] – im Browser gespeichert
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem("rr-cart-v2") || "[]"); } catch (e) {}
+if (!Array.isArray(cart)) cart = [];
+cart = cart.filter((i) => byName(i.name) && i.qty > 0);
+
+const saveCart = () => { try { localStorage.setItem("rr-cart-v2", JSON.stringify(cart)); } catch (e) {} };
+const cartQty = () => cart.reduce((n, i) => n + i.qty, 0);
+const cartSum = () => cart.reduce((n, i) => n + i.qty * byName(i.name).price, 0);
+
+function addToCart(name) {
+  const item = cart.find((i) => i.name === name);
+  if (item) item.qty += 1; else cart.push({ name, qty: 1 });
+  saveCart();
+  renderCart();
   cartCount.classList.remove("bump");
   void cartCount.offsetWidth;
   cartCount.classList.add("bump");
-  showToast(`${btn.dataset.name} wurde hinzugefügt`);
+  showToast(`${name} wurde hinzugefügt`);
+}
+
+function changeQty(name, delta) {
+  const item = cart.find((i) => i.name === name);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter((i) => i !== item);
+  saveCart();
+  renderCart();
+}
+
+function renderCart() {
+  const qty = cartQty();
+  cartCount.textContent = qty;
+  document.getElementById("cart-head-count").textContent = qty ? `(${qty})` : "";
+  document.getElementById("checkout-msg").textContent = "";
+
+  if (!cart.length) {
+    cartItems.innerHTML = `
+      <div class="cart-empty">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <p>Dein Warenkorb ist leer.</p>
+        <a href="#shop" class="btn btn--dark" data-close>Weiter shoppen</a>
+      </div>`;
+    cartFoot.hidden = true;
+    return;
+  }
+
+  cartFoot.hidden = false;
+  cartItems.innerHTML = cart.map((i) => {
+    const p = byName(i.name);
+    return `
+      <div class="line">
+        <img src="${esc(p.img)}" alt="">
+        <div class="line__info">
+          <p class="line__name">${esc(p.name)}</p>
+          <p class="line__price">${formatPrice(p.price)}</p>
+          <div class="qty" data-name="${esc(p.name)}">
+            <button data-delta="-1" aria-label="Eins weniger">−</button>
+            <span aria-label="Menge">${i.qty}</span>
+            <button data-delta="1" aria-label="Eins mehr">+</button>
+          </div>
+        </div>
+        <div class="line__right">
+          <strong>${formatPrice(p.price * i.qty)}</strong>
+          <button class="line__remove" data-remove="${esc(p.name)}">Entfernen</button>
+        </div>
+      </div>`;
+  }).join("");
+
+  const sum = cartSum();
+  document.getElementById("cart-total").textContent = formatPrice(sum);
+  const missing = FREE_SHIPPING - sum;
+  document.getElementById("cart-ship").innerHTML = missing > 0
+    ? `Noch <strong>${formatPrice(missing)}</strong> bis zum Gratis-Versand.<span class="ship__bar"><i style="width:${Math.min(100, (sum / FREE_SHIPPING) * 100)}%"></i></span>`
+    : `Du bekommst <strong>Gratis-Versand</strong>.<span class="ship__bar"><i style="width:100%"></i></span>`;
+}
+
+cartItems.addEventListener("click", (e) => {
+  const q = e.target.closest(".qty button");
+  if (q) return changeQty(q.parentElement.dataset.name, Number(q.dataset.delta));
+  const r = e.target.closest("[data-remove]");
+  if (r) changeQty(r.dataset.remove, -Infinity);
 });
+
+document.getElementById("checkout").addEventListener("click", () => {
+  document.getElementById("checkout-msg").textContent =
+    "Die Online-Kasse ist noch nicht aktiv. Bezahlung mit TWINT kommt bald.";
+});
+
+// Produkt-Buttons ("In den Warenkorb") im Shop und in der Suche
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-add]");
+  if (btn) addToCart(btn.dataset.add);
+});
+
+// ===== Panels (Warenkorb & Suche) öffnen/schliessen =====
+const searchEl = document.getElementById("search");
+const searchInput = document.getElementById("search-input");
+const searchBtn = document.getElementById("search-btn");
+const cartBtn = document.getElementById("cart-btn");
+let openPanel = null;
+let lastFocus = null;
+
+function open(panel, trigger) {
+  if (openPanel) close();
+  lastFocus = trigger;
+  openPanel = panel;
+  panel.hidden = false;
+  scrim.hidden = false;
+  trigger.setAttribute("aria-expanded", "true");
+  document.body.classList.add("no-scroll");
+  requestAnimationFrame(() => { panel.classList.add("is-open"); scrim.classList.add("is-open"); });
+  if (panel === searchEl) { searchInput.value = ""; renderSearch(""); searchInput.focus(); }
+  else panel.querySelector("[data-close]").focus();
+}
+
+function close() {
+  if (!openPanel) return;
+  const panel = openPanel;
+  openPanel = null;
+  panel.classList.remove("is-open");
+  scrim.classList.remove("is-open");
+  document.body.classList.remove("no-scroll");
+  [searchBtn, cartBtn].forEach((b) => b.setAttribute("aria-expanded", "false"));
+  setTimeout(() => { if (openPanel !== panel) panel.hidden = true; if (!openPanel) scrim.hidden = true; }, 250);
+  if (lastFocus) lastFocus.focus({ preventScroll: true });
+}
+
+cartBtn.addEventListener("click", () => open(cartEl, cartBtn));
+searchBtn.addEventListener("click", () => open(searchEl, searchBtn));
+scrim.addEventListener("click", close);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+[cartEl, searchEl].forEach((p) => p.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) close(); }));
+
+// ===== Suche =====
+const searchResults = document.getElementById("search-results");
+const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+function renderSearch(q) {
+  const t = norm(q.trim());
+  const list = t
+    ? PRODUCTS.filter((p) => norm(`${p.name} ${LABELS[p.cat] || ""}`).includes(t))
+    : PRODUCTS;
+  if (!list.length) {
+    searchResults.innerHTML = `<p class="search__none">Nichts gefunden für „${esc(q.trim())}“.</p>`;
+    return;
+  }
+  searchResults.innerHTML = `
+    <p class="search__count">${t ? `${list.length} Treffer` : "Alle Produkte"}</p>
+    <div class="results">${list.map((p) => `
+      <div class="result">
+        <img src="${esc(p.img)}" alt="">
+        <div class="result__info">
+          <p class="result__name">${esc(p.name)}</p>
+          <p class="result__meta">${LABELS[p.cat] || ""} · ${formatPrice(p.price)}</p>
+        </div>
+        <button class="result__add" data-add="${esc(p.name)}" aria-label="${esc(p.name)} in den Warenkorb">+</button>
+      </div>`).join("")}
+    </div>`;
+}
+searchInput.addEventListener("input", () => renderSearch(searchInput.value));
+
+renderCart();
 
 // ===== Toast =====
 const toast = document.getElementById("toast");
