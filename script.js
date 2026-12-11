@@ -327,6 +327,14 @@ function observeProducts() {
   els.forEach((el, i) => el.style.setProperty("--d", `${(i % 4) * 0.08}s`));
 }
 
+// 3D-Box: Foto vorne, Logo hinten, schwarze Kanten
+const slabHTML = (p) => `
+  <div class="slab">
+    <div class="slab__f"><img src="${esc(p.img)}" alt="${esc(p.name)}"></div>
+    <div class="slab__b"><span class="logo__mark"><i></i></span>RETAIL ROOM</div>
+    <span class="slab__l"></span><span class="slab__r"></span><span class="slab__t"></span><span class="slab__d"></span>
+  </div>`;
+
 // Highlights: Produkt-Bühne
 const SHOW = [
   { name: "Stern-Spiegel Set (3-teilig)", word: "SHINE", bg: "#d9572b", ink: "#ffffff", line: "Drei Spiegel, ein Statement für deine Wand." },
@@ -341,7 +349,7 @@ const N = SHOW.length;
 if (!N) showSection.hidden = true;
 showSection.style.height = `${N * 85 + 100}vh`;
 document.getElementById("show-words").innerHTML = SHOW.map((s) => `<span class="show__word">${esc(s.word)}</span>`).join("");
-document.getElementById("show-cards").innerHTML = SHOW.map((s) => `<div class="show__card"><img src="${esc(byName(s.name).img)}" alt="${esc(s.name)}"></div>`).join("");
+document.getElementById("show-cards").innerHTML = SHOW.map((s) => slabHTML(byName(s.name))).join("");
 document.getElementById("show-texts").innerHTML = SHOW.map((s) => {
   const p = byName(s.name);
   return `<div class="show__text">
@@ -353,7 +361,7 @@ document.getElementById("show-texts").innerHTML = SHOW.map((s) => {
 }).join("");
 document.getElementById("show-dots").innerHTML = SHOW.map(() => "<i></i>").join("");
 const words = [...stage.querySelectorAll(".show__word")];
-const cards = [...stage.querySelectorAll(".show__card")];
+const cards = [...stage.querySelectorAll(".show__cards .slab")];
 const texts = [...stage.querySelectorAll(".show__text")];
 const dots = [...stage.querySelectorAll(".show__dots i")];
 let active = -1;
@@ -380,14 +388,63 @@ function updateShow(time) {
     let op = clamp(1 - (Math.abs(d) - 0.3) / 0.2, 0, 1);
     if ((i === 0 && d < 0) || (i === N - 1 && d > 0)) op = 1;
     const k = motionOK ? 1 : 0;
-    cards[i].style.opacity = op;
+    const show = Math.abs(d) <= 0.5 || (i === 0 && d < 0) || (i === N - 1 && d > 0);
+    const rd = (i === 0 && d < 0) || (i === N - 1 && d > 0) ? d * 0.6 : d;
+    cards[i].style.visibility = show ? "visible" : "hidden";
     cards[i].style.transform =
-      `translateY(${(-d * 40 + float) * k}px) rotateY(${d * 80 * k}deg) rotateX(${(4 - Math.abs(d) * 8) * k}deg) scale(${1 - Math.abs(d) * 0.16 * k})`;
-    texts[i].style.opacity = op;
+      `translateY(${float * k}px) rotateX(${(-10 - Math.abs(rd) * 6) * k}deg) rotateY(${(rd * 180 - 22 * (1 - 4 * Math.min(0.25, rd * rd))) * k}deg) scale(${1 - Math.abs(rd) * 0.08 * k})`;
     const edge = (i === 0 && d < 0) || (i === N - 1 && d > 0);
+    texts[i].style.opacity = op;
     texts[i].style.transform = `translateY(${edge ? 0 : d * 70 * k}px)`;
     words[i].style.opacity = op * 0.16;
     words[i].style.transform = `translate(-50%, -50%) translateX(${-d * 40 * k}vw)`;
+  }
+}
+
+// Kollektion: Ring aus 3D-Boxen
+const ringSection = document.getElementById("kollektion");
+const ringScene = document.getElementById("ring-scene");
+const ringSpin = document.getElementById("ring-spin");
+const ringInfo = document.getElementById("ring-info");
+const RN = PRODUCTS.length;
+if (RN < 3) ringSection.hidden = true;
+ringSpin.innerHTML = PRODUCTS.map(slabHTML).join("");
+const ringSlabs = [...ringSpin.querySelectorAll(".slab")];
+let ringR = 0, ringFront = -1, ringAngle = 0;
+function layoutRing() {
+  const w = ringScene.offsetWidth;
+  ringR = (w * 0.68) / Math.tan(Math.PI / RN);
+  ringSlabs.forEach((el, i) => { el.style.transform = `rotateY(${(i * 360) / RN}deg) translateZ(${ringR}px)`; });
+}
+layoutRing();
+addEventListener("resize", layoutRing);
+ringSlabs.forEach((el, i) => el.addEventListener("click", () => {
+  const total = ringSection.offsetHeight - ringScene.parentElement.offsetHeight;
+  const target = ringSection.offsetTop + (i / Math.max(1, RN - 1)) * total;
+  scrollTo({ top: target, behavior: motionOK ? "smooth" : "auto" });
+}));
+
+function updateRing(time) {
+  if (RN < 3) return;
+  const r = ringSection.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;
+  const total = ringSection.offsetHeight - ringScene.parentElement.offsetHeight;
+  const p = clamp(-r.top / total, 0, 1);
+  const step = 360 / RN;
+  // bei jedem Produkt kurz einrasten
+  const pos = p * (RN - 1);
+  const base = Math.floor(pos);
+  const f = clamp((pos - base - 0.3) / 0.4, 0, 1);
+  const target = -step * (base + f * f * (3 - 2 * f));
+  ringAngle += (target - ringAngle) * (motionOK ? 0.12 : 1);
+  const idle = motionOK ? Math.sin(time / 1400) * 2 : 0;
+  ringSpin.style.transform = `translateZ(${-ringR}px) rotateX(-8deg) rotateY(${ringAngle + idle}deg)`;
+  const front = ((Math.round(-ringAngle / step) % RN) + RN) % RN;
+  if (front !== ringFront) {
+    ringFront = front;
+    const fp = PRODUCTS[front];
+    ringInfo.innerHTML = `<h3>${esc(fp.name)}</h3><p>${LABELS[fp.cat] || ""} · ${formatPrice(fp.price)}</p>
+      <button class="btn btn--dark" data-add="${esc(fp.name)}">In den Warenkorb</button>`;
   }
 }
 
@@ -438,6 +495,7 @@ function frame(time) {
     track.style.transform = `translateX(${tickerX}px)`;
   }
   updateShow(time);
+  updateRing(time);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
