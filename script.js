@@ -106,7 +106,6 @@ document.querySelectorAll("[data-nav-filter]").forEach((link) => {
 nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
 
 // ===== Warenkorb =====
-const FREE_SHIPPING = 60;
 const byName = (n) => PRODUCTS.find((p) => p.name === n);
 const cartCount = document.querySelector(".cart-count");
 const cartEl = document.getElementById("cart");
@@ -185,10 +184,6 @@ function renderCart() {
 
   const sum = cartSum();
   document.getElementById("cart-total").textContent = formatPrice(sum);
-  const missing = FREE_SHIPPING - sum;
-  document.getElementById("cart-ship").innerHTML = missing > 0
-    ? `Noch <strong>${formatPrice(missing)}</strong> bis zum Gratis-Versand.<span class="ship__bar"><i style="width:${Math.min(100, (sum / FREE_SHIPPING) * 100)}%"></i></span>`
-    : `Du bekommst <strong>Gratis-Versand</strong>.<span class="ship__bar"><i style="width:100%"></i></span>`;
 }
 
 cartItems.addEventListener("click", (e) => {
