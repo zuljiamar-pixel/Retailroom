@@ -25,6 +25,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const formatPrice = (n) => `${CURRENCY} ${Number(n).toFixed(2)}`;
 
 const grid = document.getElementById("products");
+let motionReady = false;
 const filtersEl = document.querySelector(".filters");
 
 const EMPTY_ICON = '<svg viewBox="0 0 76 76" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M38 20v-4a5 5 0 1 1 5 5c-3 0-5 2-5 4v3"/><path d="M38 28 8 46c-3 2-2 6 2 6h56c4 0 5-4 2-6L38 28Z"/><path d="M20 60h36" stroke="#6f7356"/></svg>';
@@ -63,6 +64,7 @@ function renderProducts(filter = "alle") {
         </div>
       </article>`)
     .join("");
+  if (typeof observeProducts === "function" && motionReady) observeProducts();
 }
 
 // ===== Filter =====
@@ -292,6 +294,154 @@ document.getElementById("newsletter-form").addEventListener("submit", (e) => {
   document.getElementById("newsletter-msg").textContent = "Danke! Wir melden uns, sobald neue Teile online sind.";
   document.getElementById("email").value = "";
 });
+
+// ===== Scroll-Effekte =====
+const motionOK = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (motionOK) document.documentElement.classList.add("js-motion");
+
+// Elemente gleiten beim Scrollen herein
+const io = "IntersectionObserver" in window
+  ? new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -8% 0px", threshold: 0.12 })
+  : null;
+
+function reveal(els, step = 0) {
+  els.forEach((el, i) => {
+    if (!io) return el.classList.add("in");
+    el.classList.add("rv");
+    el.style.setProperty("--d", `${(i * step) / 1000}s`);
+    io.observe(el);
+  });
+}
+document.querySelectorAll(".section__head, .edit__text, .edit__wall, .about__text, .news").forEach((el) => reveal([el]));
+reveal([...document.querySelectorAll(".cat")], 110);
+reveal([...document.querySelectorAll(".perks li")], 110);
+reveal([...document.querySelectorAll(".footer__grid > div")], 80);
+const footerWord = document.querySelector(".footer__word");
+if (io) io.observe(footerWord); else footerWord.classList.add("in");
+
+function observeProducts() {
+  const els = [...grid.querySelectorAll(".product")];
+  reveal(els);
+  els.forEach((el, i) => el.style.setProperty("--d", `${(i % 4) * 0.08}s`));
+}
+
+// Highlights: Produkt-Bühne
+const SHOW = [
+  { name: "Stern-Spiegel Set (3-teilig)", word: "SHINE", bg: "#d9572b", ink: "#ffffff", line: "Drei Spiegel, ein Statement für deine Wand." },
+  { name: "Hängepflanzen (2 Stück)", word: "GREEN", bg: "#2f4a34", ink: "#ffffff", line: "Grün ohne Giessen. Sieht immer frisch aus." },
+  { name: "Skibrille Silber verspiegelt", word: "WINTER", bg: "#a9c8dc", ink: "#111111", line: "Verspiegelt und beschlagfrei. Bereit für die Piste." },
+  { name: "Controller- & Headset-Halter (ohne Zubehör)", word: "SETUP", bg: "#c8102e", ink: "#ffffff", line: "Controller und Headset an die Wand. Ordnung im Setup." },
+].filter((s) => byName(s.name));
+
+const showSection = document.getElementById("highlights");
+const stage = document.getElementById("show-stage");
+const N = SHOW.length;
+if (!N) showSection.hidden = true;
+showSection.style.height = `${N * 85 + 100}vh`;
+document.getElementById("show-words").innerHTML = SHOW.map((s) => `<span class="show__word">${esc(s.word)}</span>`).join("");
+document.getElementById("show-cards").innerHTML = SHOW.map((s) => `<div class="show__card"><img src="${esc(byName(s.name).img)}" alt="${esc(s.name)}"></div>`).join("");
+document.getElementById("show-texts").innerHTML = SHOW.map((s) => {
+  const p = byName(s.name);
+  return `<div class="show__text">
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(s.line)}</p>
+      <strong class="show__price">${formatPrice(p.price)}</strong>
+      <button class="btn show__btn" data-add="${esc(p.name)}">In den Warenkorb</button>
+    </div>`;
+}).join("");
+document.getElementById("show-dots").innerHTML = SHOW.map(() => "<i></i>").join("");
+const words = [...stage.querySelectorAll(".show__word")];
+const cards = [...stage.querySelectorAll(".show__card")];
+const texts = [...stage.querySelectorAll(".show__text")];
+const dots = [...stage.querySelectorAll(".show__dots i")];
+let active = -1;
+
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+function updateShow(time) {
+  if (!N) return;
+  const r = showSection.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;
+  const total = showSection.offsetHeight - stage.offsetHeight;
+  const pos = clamp(-r.top / total, 0, 0.9999) * N;
+  const now = Math.min(N - 1, Math.floor(pos));
+  if (now !== active) {
+    active = now;
+    stage.style.setProperty("--show-bg", SHOW[now].bg);
+    stage.style.setProperty("--show-ink", SHOW[now].ink);
+    dots.forEach((d, i) => d.classList.toggle("on", i === now));
+    texts.forEach((t, i) => t.classList.toggle("is-active", i === now));
+  }
+  const float = motionOK ? Math.sin(time / 900) * 6 : 0;
+  for (let i = 0; i < N; i++) {
+    let d = pos - (i + 0.5);
+    let op = clamp(1 - (Math.abs(d) - 0.3) / 0.2, 0, 1);
+    if ((i === 0 && d < 0) || (i === N - 1 && d > 0)) op = 1;
+    const k = motionOK ? 1 : 0;
+    cards[i].style.opacity = op;
+    cards[i].style.transform =
+      `translateY(${(-d * 40 + float) * k}px) rotateY(${d * 80 * k}deg) rotateX(${(4 - Math.abs(d) * 8) * k}deg) scale(${1 - Math.abs(d) * 0.16 * k})`;
+    texts[i].style.opacity = op;
+    const edge = (i === 0 && d < 0) || (i === N - 1 && d > 0);
+    texts[i].style.transform = `translateY(${edge ? 0 : d * 70 * k}px)`;
+    words[i].style.opacity = op * 0.16;
+    words[i].style.transform = `translate(-50%, -50%) translateX(${-d * 40 * k}vw)`;
+  }
+}
+
+// Zimmer im Hero: Parallax und schwingende Kleider
+const heroText = document.querySelector(".hero__text");
+const poster = document.getElementById("px-poster");
+const shelf = document.getElementById("px-shelf");
+const hero = document.querySelector(".hero");
+const swings = [...document.querySelectorAll(".sway")].map((g, i) => ({ g, x: g.dataset.x, y: g.dataset.y, a: 0, v: 0, k: 0.06 + i * 0.012 }));
+
+// Laufband folgt dem Scrollen
+const track = document.querySelector(".ticker__track");
+let tickerX = 0, dir = 1;
+
+const header = document.querySelector(".header");
+const bar = document.getElementById("progress");
+let lastY = scrollY, vel = 0;
+
+function frame(time) {
+  const y = scrollY;
+  const dy = y - lastY;
+  lastY = y;
+  vel += (dy - vel) * 0.2;
+  if (dy) dir = dy > 0 ? 1 : -1;
+
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+  header.classList.toggle("is-scrolled", y > 8);
+
+  if (motionOK) {
+    if (y < hero.offsetHeight + 200) {
+      heroText.style.transform = `translateY(${y * 0.22}px)`;
+      heroText.style.opacity = clamp(1 - y / 650, 0, 1);
+      poster.setAttribute("transform", `translate(0 ${y * 0.07})`);
+      shelf.setAttribute("transform", `translate(0 ${y * 0.035})`);
+    }
+    swings.forEach((s) => {
+      const target = clamp(-vel * 0.5, -12, 12);
+      s.v += (target - s.a) * s.k;
+      s.v *= 0.86;
+      s.a += s.v;
+      s.g.setAttribute("transform", `rotate(${s.a.toFixed(2)} ${s.x} ${s.y})`);
+    });
+    const half = track.scrollWidth / 2;
+    tickerX -= (0.5 + Math.min(Math.abs(vel), 60) * 0.18) * dir;
+    if (tickerX <= -half) tickerX += half;
+    if (tickerX > 0) tickerX -= half;
+    track.style.transform = `translateX(${tickerX}px)`;
+  }
+  updateShow(time);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+motionReady = true;
 
 // ===== Start =====
 document.getElementById("year").textContent = new Date().getFullYear();
