@@ -322,13 +322,18 @@ function observeProducts() {
   els.forEach((el, i) => el.style.setProperty("--d", `${(i % 4) * 0.08}s`));
 }
 
-// 3D-Box: Foto vorne, Logo hinten, schwarze Kanten
-const slabHTML = (p) => `
-  <div class="slab">
-    <div class="slab__f"><img src="${esc(p.img)}" alt="${esc(p.name)}"></div>
-    <div class="slab__b"><span class="logo__mark"><i></i></span>RETAIL ROOM</div>
-    <span class="slab__l"></span><span class="slab__r"></span><span class="slab__t"></span><span class="slab__d"></span>
-  </div>`;
+// 3D-Objekt: freigestelltes Produkt aus mehreren Ebenen (vorne/hinten Foto, dazwischen dunkle Kante)
+const cutOf = (p) => p.img.replace("images/", "images/cut/").replace(/\.jpe?g$/, ".webp");
+function objHTML(p, layers) {
+  const src = cutOf(p), edge = src.replace(".webp", "-edge.webp");
+  let html = "";
+  for (let k = 0; k < layers; k++) {
+    const z = (k / (layers - 1) - 0.5).toFixed(3);
+    const outer = k === 0 || k === layers - 1;
+    html += `<img src="${esc(outer ? src : edge)}" alt="${k === layers - 1 ? esc(p.name) : ""}" draggable="false" style="transform: translateZ(calc(var(--t) * ${z}))">`;
+  }
+  return `<div class="obj">${html}</div>`;
+}
 
 // Highlights: Produkt-Bühne
 const SHOW = [
@@ -342,9 +347,9 @@ const showSection = document.getElementById("highlights");
 const stage = document.getElementById("show-stage");
 const N = SHOW.length;
 if (!N) showSection.hidden = true;
-showSection.style.height = `${N * 85 + 100}vh`;
+showSection.style.height = `${N * 110 + 100}vh`;
 document.getElementById("show-words").innerHTML = SHOW.map((s) => `<span class="show__word">${esc(s.word)}</span>`).join("");
-document.getElementById("show-cards").innerHTML = SHOW.map((s) => slabHTML(byName(s.name))).join("");
+document.getElementById("show-cards").innerHTML = SHOW.map((s) => objHTML(byName(s.name), 16)).join("");
 document.getElementById("show-texts").innerHTML = SHOW.map((s) => {
   const p = byName(s.name);
   return `<div class="show__text">
@@ -356,7 +361,7 @@ document.getElementById("show-texts").innerHTML = SHOW.map((s) => {
 }).join("");
 document.getElementById("show-dots").innerHTML = SHOW.map(() => "<i></i>").join("");
 const words = [...stage.querySelectorAll(".show__word")];
-const cards = [...stage.querySelectorAll(".show__cards .slab")];
+const cards = [...stage.querySelectorAll(".show__cards .obj")];
 const texts = [...stage.querySelectorAll(".show__text")];
 const dots = [...stage.querySelectorAll(".show__dots i")];
 let active = -1;
@@ -377,45 +382,44 @@ function updateShow(time) {
     dots.forEach((d, i) => d.classList.toggle("on", i === now));
     texts.forEach((t, i) => t.classList.toggle("is-active", i === now));
   }
-  const float = motionOK ? Math.sin(time / 900) * 6 : 0;
+  const float = motionOK ? Math.sin(time / 900) * 8 : 0;
+  const k = motionOK ? 1 : 0;
+  const ease = (x) => x * x * (3 - 2 * x);
   for (let i = 0; i < N; i++) {
-    let d = pos - (i + 0.5);
-    let op = clamp(1 - (Math.abs(d) - 0.3) / 0.2, 0, 1);
-    if ((i === 0 && d < 0) || (i === N - 1 && d > 0)) op = 1;
-    const k = motionOK ? 1 : 0;
-    const show = Math.abs(d) <= 0.5 || (i === 0 && d < 0) || (i === N - 1 && d > 0);
-    const rd = (i === 0 && d < 0) || (i === N - 1 && d > 0) ? d * 0.6 : d;
-    cards[i].style.visibility = show ? "visible" : "hidden";
+    const t = pos - i;                       // 0…1 innerhalb des eigenen Abschnitts
+    const first = i === 0, last = i === N - 1;
+    const enter = first ? 1 : clamp(t / 0.14, 0, 1);
+    const exit = last ? 0 : clamp((t - 0.86) / 0.14, 0, 1);
+    const spin = ease(clamp((t - 0.12) / 0.76, 0, 1)) * 360;   // eine ganze Drehung pro Produkt
+    const y = (Math.pow(1 - enter, 2) - Math.pow(exit, 2)) * innerHeight * 0.8;
+    const sc = 0.8 + 0.2 * Math.min(enter, 1 - exit);
+    cards[i].style.visibility = i === now ? "visible" : "hidden";
     cards[i].style.transform =
-      `translateY(${float * k}px) rotateX(${(-10 - Math.abs(rd) * 6) * k}deg) rotateY(${(rd * 180 - 22 * (1 - 4 * Math.min(0.25, rd * rd))) * k}deg) scale(${1 - Math.abs(rd) * 0.08 * k})`;
-    const edge = (i === 0 && d < 0) || (i === N - 1 && d > 0);
+      `translateY(${(y + float) * k}px) rotateX(${-8 * k}deg) rotateY(${spin * k}deg) scale(${k ? sc : 1})`;
+    const tin = first ? 1 : clamp((t - 0.04) / 0.12, 0, 1);
+    const tout = last ? 0 : clamp((t - 0.84) / 0.12, 0, 1);
+    const op = i === now ? Math.min(tin, 1 - tout) : 0;
     texts[i].style.opacity = op;
-    texts[i].style.transform = `translateY(${edge ? 0 : d * 70 * k}px)`;
+    texts[i].style.transform = `translateY(${((1 - tin) * 40 - tout * 40) * k}px)`;
     words[i].style.opacity = op * 0.16;
-    words[i].style.transform = `translate(-50%, -50%) translateX(${-d * 40 * k}vw)`;
+    words[i].style.transform = `translate(-50%, -50%) translateX(${-(t - 0.5) * 30 * k}vw)`;
   }
 }
 
-// Kollektion: Ring aus 3D-Boxen
+// Kollektion: Reihe aus 3D-Objekten, jedes dreht sich in der Mitte einmal um sich selbst
 const ringSection = document.getElementById("kollektion");
 const ringScene = document.getElementById("ring-scene");
 const ringSpin = document.getElementById("ring-spin");
 const ringInfo = document.getElementById("ring-info");
 const RN = PRODUCTS.length;
 if (RN < 3) ringSection.hidden = true;
-ringSpin.innerHTML = PRODUCTS.map(slabHTML).join("");
-const ringSlabs = [...ringSpin.querySelectorAll(".slab")];
-let ringR = 0, ringFront = -1, ringAngle = 0;
-function layoutRing() {
-  const w = ringScene.offsetWidth;
-  ringR = (w * 0.68) / Math.tan(Math.PI / RN);
-  ringSlabs.forEach((el, i) => { el.style.transform = `rotateY(${(i * 360) / RN}deg) translateZ(${ringR}px)`; });
-}
-layoutRing();
-addEventListener("resize", layoutRing);
+ringSection.style.height = `${RN * 50 + 100}vh`;
+ringSpin.innerHTML = PRODUCTS.map((p) => `<div class="ring__item">${objHTML(p, 12)}</div>`).join("");
+const ringSlabs = [...ringSpin.querySelectorAll(".ring__item")];
+let ringFront = -1, ringPos = 0;
 ringSlabs.forEach((el, i) => el.addEventListener("click", () => {
   const total = ringSection.offsetHeight - ringScene.parentElement.offsetHeight;
-  const target = ringSection.offsetTop + (i / Math.max(1, RN - 1)) * total;
+  const target = ringSection.offsetTop + ((i + 0.5) / RN) * total;
   scrollTo({ top: target, behavior: motionOK ? "smooth" : "auto" });
 }));
 
@@ -424,17 +428,25 @@ function updateRing(time) {
   const r = ringSection.getBoundingClientRect();
   if (r.bottom < 0 || r.top > innerHeight) return;
   const total = ringSection.offsetHeight - ringScene.parentElement.offsetHeight;
-  const p = clamp(-r.top / total, 0, 1);
-  const step = 360 / RN;
-  // bei jedem Produkt kurz einrasten
-  const pos = p * (RN - 1);
-  const base = Math.floor(pos);
-  const f = clamp((pos - base - 0.3) / 0.4, 0, 1);
-  const target = -step * (base + f * f * (3 - 2 * f));
-  ringAngle += (target - ringAngle) * (motionOK ? 0.12 : 1);
-  const idle = motionOK ? Math.sin(time / 1400) * 2 : 0;
-  ringSpin.style.transform = `translateZ(${-ringR}px) rotateX(-8deg) rotateY(${ringAngle + idle}deg)`;
-  const front = ((Math.round(-ringAngle / step) % RN) + RN) % RN;
+  const p = clamp(-r.top / total, 0, 0.9999);
+  // bei jedem Produkt kurz anhalten
+  const raw = p * RN - 0.5;
+  const base = Math.floor(raw);
+  const f = clamp((raw - base - 0.2) / 0.6, 0, 1);
+  const target = clamp(base + f * f * (3 - 2 * f), 0, RN - 1);
+  ringPos += (target - ringPos) * (motionOK ? 0.14 : 1);
+  const w = ringScene.offsetWidth;
+  const k = motionOK ? 1 : 0;
+  const float = Math.sin(time / 900) * 5 * k;
+  ringSlabs.forEach((el, i) => {
+    const d = i - ringPos;
+    const ad = Math.abs(d);
+    el.style.visibility = ad > 3.2 ? "hidden" : "visible";
+    const rot = clamp(d, -1, 1) * 360 * k;            // eine ganze Drehung auf dem Weg in die Mitte
+    el.style.transform =
+      `translateX(${d * w * 1.15}px) translateZ(${-Math.min(ad, 3) * w * 0.55}px) translateY(${ad < 0.5 ? float : 0}px) rotateX(-6deg) rotateY(${rot}deg) scale(${1 - Math.min(ad, 2) * 0.12})`;
+  });
+  const front = clamp(Math.round(ringPos), 0, RN - 1);
   if (front !== ringFront) {
     ringFront = front;
     const fp = PRODUCTS[front];
