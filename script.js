@@ -154,7 +154,7 @@ function renderCart() {
       <div class="cart-empty">
         <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
         <p>Dein Warenkorb ist leer.</p>
-        <a href="#shop" class="btn btn--dark" data-close>Weiter shoppen</a>
+        <a href="#shop" class="btn btn--accent" data-close>Weiter shoppen</a>
       </div>`;
     cartFoot.hidden = true;
     return;
@@ -337,10 +337,10 @@ function objHTML(p, layers) {
 
 // Highlights: Produkt-Bühne
 const SHOW = [
-  { name: "Stern-Spiegel Set (3-teilig)", word: "SHINE", bg: "#d9572b", ink: "#ffffff", line: "Drei Spiegel, ein Statement für deine Wand." },
+  { name: "Stern-Spiegel Set (3-teilig)", word: "SHINE", bg: "#1e2a44", ink: "#ffffff", line: "Drei Spiegel, ein Statement für deine Wand." },
   { name: "Hängepflanzen (2 Stück)", word: "GREEN", bg: "#2f4a34", ink: "#ffffff", line: "Grün ohne Giessen. Sieht immer frisch aus." },
   { name: "Skibrille Silber verspiegelt", word: "WINTER", bg: "#a9c8dc", ink: "#111111", line: "Verspiegelt und beschlagfrei. Bereit für die Piste." },
-  { name: "Controller- & Headset-Halter (ohne Zubehör)", word: "SETUP", bg: "#c8102e", ink: "#ffffff", line: "Controller und Headset an die Wand. Ordnung im Setup." },
+  { name: "Controller- & Headset-Halter (ohne Zubehör)", word: "SETUP", bg: "#3a2d6b", ink: "#ffffff", line: "Controller und Headset an die Wand. Ordnung im Setup." },
 ].filter((s) => byName(s.name));
 
 const showSection = document.getElementById("highlights");
@@ -451,7 +451,7 @@ function updateRing(time) {
     ringFront = front;
     const fp = PRODUCTS[front];
     ringInfo.innerHTML = `<h3>${esc(fp.name)}</h3><p>${LABELS[fp.cat] || ""} · ${formatPrice(fp.price)}</p>
-      <button class="btn btn--dark" data-add="${esc(fp.name)}">In den Warenkorb</button>`;
+      <button class="btn btn--accent" data-add="${esc(fp.name)}">In den Warenkorb</button>`;
   }
 }
 

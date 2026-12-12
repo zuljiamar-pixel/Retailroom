@@ -17,6 +17,8 @@
   --sand: #e9e3d8;
   --stone: #e2e1dc;
   --olive: #6f7356;
+  --accent: #ea580c;
+  --accent-dark: #c2410c;
   --white: #ffffff;
 
   --radius: 6px;
@@ -58,6 +60,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn--ghost:hover { background: var(--black); color: var(--white); }
 .btn--light { background: var(--white); color: var(--black); }
 .btn--light:hover { background: var(--sand); }
+.btn--accent { background: var(--accent); color: var(--white); font-weight: 600; box-shadow: 0 6px 18px rgba(234, 88, 12, .28); }
+.btn--accent:hover { background: var(--accent-dark); }
 
 .icon-btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
@@ -91,9 +95,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .header__actions { display: flex; gap: 2px; }
 .menu-toggle { display: none; }
+#cart-btn { background: var(--accent); color: var(--white); margin-left: 4px; }
+#cart-btn:hover { background: var(--accent-dark); }
 .cart-count {
-  position: absolute; top: 5px; right: 3px; min-width: 18px; height: 18px; padding: 0 5px;
-  border-radius: 9px; background: var(--black); color: var(--white);
+  position: absolute; top: -4px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 9px; background: var(--black); color: var(--white); box-shadow: 0 0 0 2px var(--white);
   font-size: 11px; font-weight: 600; line-height: 18px; text-align: center;
 }
 .cart-count.bump { animation: bump .35s ease; }
@@ -169,12 +175,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .product__badge { position: absolute; top: 12px; left: 12px; background: var(--black); color: var(--white); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
 .product__add {
   position: absolute; left: 12px; right: 12px; bottom: 12px; height: 44px; border: 0; border-radius: 999px;
-  background: var(--white); color: var(--black); font-size: 14px; font-weight: 500;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
-  opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .25s, background .2s;
+  background: var(--accent); color: var(--white); font-size: 14px; font-weight: 600;
+  box-shadow: 0 6px 18px rgba(234, 88, 12, .3);
+  transition: background .2s, transform .2s;
 }
-.product__add:hover { background: var(--black); color: var(--white); }
-.product:hover .product__add, .product__add:focus-visible { opacity: 1; transform: none; }
+.product__add:hover { background: var(--accent-dark); }
+.product__add:active { transform: scale(.98); }
 .product__info { padding-top: 14px; display: flex; justify-content: space-between; gap: 12px; }
 .product__name { font-family: var(--body); font-size: 15px; font-weight: 500; letter-spacing: 0; }
 .product__cat { font-size: 13px; color: var(--grey-500); margin-top: 2px; }
@@ -301,10 +307,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .result__name { font-size: 15px; font-weight: 500; line-height: 1.35; }
 .result__meta { font-size: 13px; color: var(--grey-500); margin-top: 2px; }
 .result__add {
-  flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--grey-300); background: var(--white);
+  flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--accent); color: var(--white);
   font-size: 20px; line-height: 1; transition: all .2s;
 }
-.result__add:hover { background: var(--black); border-color: var(--black); color: var(--white); }
+.result__add:hover { background: var(--accent-dark); }
 @media (max-width: 700px) { .results { grid-template-columns: 1fr; } .search__bar { height: 68px; } }
 
 /* ===== Toast ===== */
@@ -357,8 +363,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .show__text h3 { font-size: clamp(26px, 2.6vw, 38px); }
 .show__text p { margin-top: 12px; font-size: 16px; opacity: .8; }
 .show__price { display: block; margin: 18px 0 20px; font-size: 22px; font-weight: 600; }
-.show__btn { background: var(--show-ink); color: var(--show-bg); transition: background-color .7s, color .7s, transform .2s; }
-.show__btn:hover { opacity: .9; }
+.show__btn { background: var(--accent); color: var(--white); font-weight: 600; box-shadow: 0 8px 22px rgba(0, 0, 0, .22); }
+.show__btn:hover { background: var(--accent-dark); }
 .show__dots { position: absolute; right: max(4vw, 18px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 12px; }
 .show__dots i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; opacity: .6; transition: all .3s; }
 .show__dots i.on { background: currentColor; opacity: 1; height: 24px; border-radius: 4px; }
