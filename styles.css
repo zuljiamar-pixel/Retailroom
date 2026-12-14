@@ -70,7 +70,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .icon-btn:hover { background: var(--wall); }
 
 /* ===== Header ===== */
-.announcement { background: var(--black); color: var(--white); text-align: center; font-size: 13px; padding: 9px 16px; }
 
 .header {
   position: sticky; top: 0; z-index: 50;
